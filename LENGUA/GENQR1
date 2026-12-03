@@ -1,0 +1,5 @@
+0010 BEGIN 
+0020 DIM A$[1:10]
+0030 LET A$[1]="JAIRO RUIZ"
+0040 LET A$[2]="https://www.nirsoft.net"
+0050 CALL "GENQR",A$[ALL]

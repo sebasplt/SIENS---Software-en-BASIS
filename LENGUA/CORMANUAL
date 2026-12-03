@@ -1,0 +1,33 @@
+0010 REM "ACTUALIZACION MAESTRO ARTICULOS" 
+0016 CALL "_SETUP",16
+0020 BEGIN 
+0340 PRINT 'CS'
+0345 LET ENTRA$=EMAIL$
+0350 CALL "_stdinp.pub",3,0,"Correo (1): ",ENTRA$,"_",60,0,"","",""
+0360 IF ENTRA$="" THEN END
+0365 LET ENTRA$=CVS(ENTRA$,8); PRINT @(12,3),ENTRA$
+0370 LET EMAIL$=ENTRA$
+0380 LET ENTRA$=EMAIL2$
+0390 CALL "_stdinp.pub",4,0,"Correo (2): ",ENTRA$,"_",60,0,"","",""
+0395 LET ENTRA$=CVS(ENTRA$,8); PRINT @(12,4),ENTRA$
+0410 LET EMAIL2$=ENTRA$
+0420 LET ENTRA$=DSK("")+"\COR_ELEC\"
+0430 CALL "_stdinp.pub",5,0,"Archivo Adjunto: ",ENTRA$,"_",80,0,"","",""
+0440 LET ZIP$=ENTRA$
+0450 LET ENTRA$=ZIP$(13)
+0460 CALL "_stdinp.pub",6,0,"Nro Documento: ",ENTRA$,"_",18,0,"","",""
+0470 LET WDOCPEN$=ENTRA$
+0480 LET ENTRA$=""
+0490 CALL "_stdinp.pub",7,0,"Cuf/Cu:",ENTRA$,"_",96,0,"","",""
+0500 LET SCUFE$=ENTRA$
+0510 LET ENTRA$=TD$
+0520 CALL "_stdinp.pub",8,0,"Tipo=FA/NC/DO: ",ENTRA$,"_",2,0,"u","",""
+0522 IF ENTRA$="FA" OR ENTRA$="NC" OR ENTRA$="D0" THEN GOTO 0530
+0524 GOTO 0520
+0530 LET TD$=ENTRA$
+0600 LET JJ=MSGBOX("Enviar ?",1+32+0,"Verifique")
+0610 IF JJ>1 THEN GOTO 0340
+4190 CALL "JGUTCORREON.EXE",EMAIL$,EMAIL2$,ZIP$,WDOCPEN$,SCUFE$,TD$,YA$
+4210 IF YA$<>"S" THEN LET JJ=MSGBOX("Documento No Enviado Al Correo del Cliente, Verique.!!"+$0A$,0,"Correos"); GOTO 0345
+4220 LET JJ=MSGBOX("Documento Enviado Al Correo del Cliente, Verique.!!"+$0A$,0,"Correos")
+4230 GOTO 0345

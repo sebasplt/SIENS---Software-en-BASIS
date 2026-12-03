@@ -1,0 +1,15 @@
+0010 REM 0010"WN""Numero de la Semana
+0020 ENTER DATE$,WN,BASE
+0030 LET X=JUL(NUM(DATE$(7)),NUM(DATE$(4,2)),NUM(DATE$(1,2)))
+0040 LET Y=JUL(NUM(DATE$(7)),1,1)
+0050 LET Y=Y-MOD(Y+BASE,7)
+0060 LET WN=(1+X-Y)/7; IF FPT(WN) THEN LET WN=INT(WN)+1
+0070 EXIT 
+0100 REM "forma De Uso"
+0200 REM "FECHA$ = Fecha Base para el Calculo en formato DD/MM/AAAA"
+0300 REM "SEMANA = el Numero de la Semana que retorna el programa"
+0400 REM "BASE   = Día Base con que comienza la Semana"
+0500 REM "   0 = Si la Semana comienza en Lunes"
+0600 REM "   1 = Si la Semana comienza en Domingo"
+0700 REM "   2 = En caso de comenzar el Sábado y así sucesivamente"
+0800 REM "call "WN","11/10/2016",semana,0"

@@ -1,0 +1,22 @@
+0010 BEGIN ; PRINT 'CS'
+0015 CALL "_PANTA"
+0020 PRINT @(0,24),'RED',"F1",'WHITE',"=_edit ",'RED',"F2",'WHITE',"=_ascii ",'RED',"F3",'WHITE',"=Chdir ",'RED',"F4",'WHITE',"=Dir/P ",'RED',"F5",'WHITE',"=_util ",'RED',"F6",'WHITE',"=Save ",'RED',"F7",'WHITE',"=List ",'RED',"F8",'WHITE',"=?'rm' ",'RED',"F9",'WHITE',"=Scrol"
+0040 LET A$="CALL "+$22$+"_EDIT"+$22$
+0050 PRINT 'FL',"2"+CHR(0)+CHR(LEN(A$)+1)+A$+$0D$,
+0060 LET A$="CALL "+$22$+"_ASCII"+$22$+","+$22$+"C:\windows\notepad.exe"+$22$
+0070 PRINT 'FL',"2"+CHR(1)+CHR(LEN(A$)+1)+A$+$0D$,
+0080 LET A$="CHDIR "+$22$+DSK("")+DIR("")
+0090 PRINT 'FL',"2"+CHR(2)+CHR(LEN(A$))+A$
+0100 LET A$="CALL "+$22$+"_SETUP"+$22$+",16"+";PRINT 'RM'"
+0110 PRINT 'FL',"2"+CHR(3)+CHR(LEN(A$)+1)+A$,$0D$,
+0120 PRINT 'FL',"2"+CHR(4)+CHR(13)+"CALL "+$22$+"_UTIL"+$22$+$0D$,
+0130 LET A$="CALL "+$22$+"_ASCII"+$22$+","+$22$+"C:\windows\notepad.exe"+$22$
+0140 PRINT 'FL',"2"+CHR(6)+CHR(LEN(A$)+1)+A$+$0D$,
+0145 LET A$="CALL "+$22$+"_EDIT"+$22$
+0150 PRINT 'FL',"2"+CHR(5)+CHR(LEN(A$)+1)+A$+$0D$,
+0160 LET A$="LOAD "+$22$+"C:\LENGUA\"
+0170 PRINT 'FL',"2"+CHR(7)+CHR(LEN(A$))+A$
+0180 PRINT 'FL',"2"+CHR(8)+CHR(19)+"?'scroll'("+$22$+"reset"+$22$+")"+$0D$,
+0210 PRINT 'SCROLL'("RESET"); PRINT 'RM'
+0220 PRINT 'FL',"2"+CHR(11)+CHR(12)+"!C:\COMMAND.COM"+$0D$,
+0230 PRINT 'CS'

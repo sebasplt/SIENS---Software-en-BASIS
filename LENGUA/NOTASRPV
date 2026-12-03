@@ -1,0 +1,122 @@
+0010 REM "RPV PARA NOTAS DB/CR"
+0020 BEGIN 
+0120 CREA_ENCA: 
+0130 ENTER CANAL,FAC$,PED$,FFA$,FVC$,IDECL$,NOMCL$,DIRCL$,CIU$,CCAR$,IDEUS$,NOMUS$,VEND$,TERM$,HORA$,RESD$,OBSER$,FPAG$,DPAG$,ERR=0132
+0132 LET FAC$="Documento: NOTA CREDITO",PED$="203000001",FFA$="2020/09/16",FVC$="2020/09/16"
+0140 DIM LI$[1:5]
+0150 LET X=1
+0160 LET EMP=UNT; OPEN (EMP)DSK("")+DIR("")+"EMPPOS.TXT"
+0170 READ (EMP,END=0206)A$
+0180 IF A$=$$ THEN GOTO 0170
+0190 IF A$="1234567890123456789012345678901234567890" THEN GOTO 0170
+0200 IF POS("******"=A$)>0 THEN GOTO 0206
+0202 LET LI$[X]=CVS(A$,3),X=X+1
+0204 GOTO 0170
+0206 CLOSE (EMP)
+0220 REM "COMIENZA"
+0230 LET ARCRPV$="C:/TEMP/NOTAS.RPV"
+0233 ERASE ARCRPV$,ERR=0234
+0234 STRING ARCRPV$
+0235 LET RPV=UNT; OPEN (RPV)ARCRPV$
+0236 LET CANAL=RPV
+0240 GOSUB 0290
+0270 LET A=SCALL("CMD.EXE /c C:/siens/RPV.EXE "+ARCRPV$+" /e")
+0275 END
+0290 WRITE (CANAL)"report_title=Formato Factura (format RPv)"+$0D$
+0300 WRITE (CANAL)"PAGELENGTH=8750"+$0D$
+0310 WRITE (CANAL)"PAGEWIDTH=11700"+$0D$
+0315 WRITE (CANAL)"BARWIDTH=1"+$0D$
+0320 WRITE (CANAL)"LM=0"+$0D$
+0330 WRITE (CANAL)"TM=0"+$0D$
+0340 WRITE (CANAL)"$a=380"+$0D$
+0350 WRITE (CANAL)"$b=900"+$0D$
+0360 WRITE (CANAL)"$e=5669"+$0D$
+0370 WRITE (CANAL)"$c1=4500"+$0D$
+0380 WRITE (CANAL)"$d1=5650"+$0D$
+0390 WRITE (CANAL)"$f1=6300"+$0D$
+0400 WRITE (CANAL)"$g1=7500"+$0D$
+0410 WRITE (CANAL)"$h1=8900"+$0D$
+0420 WRITE (CANAL)"$i1=9353"+$0D$
+0430 WRITE (CANAL)"$j1=11000"+$0D$
+0440 WRITE (CANAL)"[Header]"+$0D$
+0450 WRITE (CANAL)"{c=9;w=1;box=283,284,11055,1418}"+$0D$
+0460 WRITE (CANAL)"{c=9;w=1;box=283,1705,11055,1701}"+$0D$
+0470 WRITE (CANAL)"{c=9;w=1;box=283,3410,11055,3700}"+$0D$
+0480 WRITE (CANAL)"{c=10;w=1;xyline=900,3410,900,5750}"+$0D$; REM col1
+0490 WRITE (CANAL)"{w=2;xyline=4500,3410,4500,5750}"+$0D$; REM "col2
+0500 WRITE (CANAL)"{xyline=5650,3410,5650,5750}"+$0D$; REM col3
+0510 WRITE (CANAL)"{w=2;xyline=6300,3410,6300,5750}"+$0D$; REM col4
+0520 WRITE (CANAL)"{w=1;xyline=7524,3410,7524,5750}"+$0D$; REM col5
+0530 WRITE (CANAL)"{xyline=8950,3410,8950,5750}"+$0D$; REM col6
+0540 WRITE (CANAL)"{w=2;xyline=9353,3410,9353,5750}"+$0D$; REM col7
+0550 WRITE (CANAL)"{xyline=11050,3410,11050,5750}"+$0D$; REM col8
+0560 WRITE (CANAL)"{c=10;xyline=283,3800,11350,3800}"+$0D$; REM colH:v
+0570 WRITE (CANAL)"{w=1;c=9;xyline=283,5750,11350,5750}"+$0D$; REM "colH antde son:"
+0580 WRITE (CANAL)"{c=10;w=3;box=8100,5750,2980,1280}"+$0D$; REM "bos Verde_tot
+0582 WRITE (CANAL)"{pic=c:\SIENS\VPRO5\logsiensfac.bmp,350,400,1920,1234}"
+0600 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+0610 WRITE (CANAL)"{spacing=5800;\n;$a;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}SON :"+$0D$
+0620 WRITE (CANAL)"{spacing=1100;\n;$a;a=l;b=y;i=n;c=0;f=Arial;s=8}"+RESD$+$0D$
+0630 WRITE (CANAL)"{spacing=300;\n;$a;a=l;b=y;i=n;c=0;f=Arial;s=9}"+$0D$
+0640 WRITE (CANAL)"{spacing=500;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}Observaciones: "+OBSER$+$0D$
+0650 WRITE (CANAL)"{w=1;c=9;xyline=8500,8000,11000,8000}"+$0D$; REM "colH antde reicbo:"
+0660 WRITE (CANAL)"{spacing=400;\n;9000;a=l;b=n;i=n;c=0;f=Arial;s=10}Recibi Conforme"+$0D$
+0662 REM "WRITE (CANAL)"{spacing=400;s=15;600;bar} Jairo Ruiz{nobar}"+$0D$"
+0670 WRITE (CANAL)"{spacing=400;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}Impreso Hoy  :{DATE}{2100;a=c;b=n;c=0;f=Arial;s=7}Hora :{TIME}"+$0D$
+0680 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+0690 WRITE (CANAL)"{spacing=367;\n;$e;a=c;b=n;c=0;f=Arial;s=16}"+LI$[1]+$0D$
+0700 WRITE (CANAL)"{spacing=450;\n;$e;a=c;b=n;c=0;f=Arial;s=9}"+LI$[2]+$0D$
+0710 WRITE (CANAL)"{spacing=240;\n;$e;a=c;b=n;c=0;f=Arial;s=8}"+LI$[3]+$0D$
+0720 WRITE (CANAL)"{spacing=230;\n;$e;a=c;b=n;c=0;f=Arial;s=8}"+LI$[4]+$0D$
+0725 WRITE (CANAL)"{spacing=200;\n;$e;a=c;b=n;c=0;f=Arial;s=8}"+LI$[5]+$0D$
+0730 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+0740 WRITE (CANAL)"{spacing=1800;\n;$a;a=l;b=y;c=0;f=Arial;s=12}"+FAC$+"{5600;a=l;b=Y;i=n;c=0;f=Arial;s=12}Nro. "+PED$+$0D$
+0750 WRITE (CANAL)"{spacing=300;\n;$a;a=l;b=y;c=0;f=Arial;s=8}FECHA DOCUMENTO :{b=n;c=0;f=Arial;s=8}"+FFA$+"{5600;a=l;b=n;i=n;c=0;f=Arial;s=8}FECHA VENCIMIENTO  :"+FVC$+"{9000;a=l;b=n;c=0;f=Arial;s=8}"+$0D$
+0760 WRITE (CANAL)"{spacing=200;\n;$a;a=l;b=y;c=0;f=Arial;s=8}ID.CLIENTE:"+IDEUS$+"{2300;a=l;b=n;i=n;c=0;f=Arial;s=8} "+NOMUS$+"{9000;a=l;b=n;c=0;f=Arial;s=8}COD.EN CxC:"+CCAR$+$0D$
+0770 WRITE (CANAL)"{spacing=200;\n;$a;a=l;b=y;c=0;f=Arial;s=8}DIRECCION:"+DIRCL$+"{5600;a=l;b=n;i=n;c=0;f=Arial;s=8}CIUDAD:"+CIU$+"{9000;a=l;b=n;c=0;f=Arial;s=8}DIAS VCTO:"+DPAG$+$0D$
+0780 WRITE (CANAL)"{spacing=400;\n;$a;a=l;b=y;c=0;f=Arial;s=8}"+"{5600;a=l;b=n;i=n;c=0;f=Arial;s=8}"+$0D$
+0790 WRITE (CANAL)"{spacing=200;\n;$a;a=l;b=y;c=0;f=Arial;s=8}VENDEDOR :"+VEND$+"{5600;a=l;b=n;c=0;f=Arial;s=8}Terminal : "+TERM$+"  HORA :"+HORA$+"  "+"{10000;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Pagina :{PAG}"+$0D$
+0800 WRITE (CANAL)"{spacing=400;\n;380;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}P.L.U.{1700;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}D E S C R I P C I O N{4800;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Embalaje{5800;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}UVT{6550;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Cantidad{7850;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Val Unit{9060;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Iva{9600;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Sub Total{11100;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}TP"+$0D$
+0810 WRITE (CANAL)"[data]"+$0D$
+0820 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+0825 WRITE (CANAL)"{spacing=3700;\n}"+$0D$
+0826 RETURN 
+0830 EXIT 
+0840 CREA_TOT: 
+0850 DIM TIPOIVA[1:6,1:3]
+0860 ENTER CANAL,T0,TOTVGR,TOTVEX,IPOCON,T1,TIPOIVA[ALL],SCUFE$,LIN1$,LIN2$
+0870 LET WT$=STR(INT(T0):"###,###,###.00")
+0880 CALL "_MONTO",T0,LIN1$,LIN2$,64,108
+0890 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+0900 WRITE (CANAL)"{spacing=5800;\n;$b;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}"+LIN1$+$0D$
+0910 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+LIN2$+$0D$
+0920 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+"TARF      BASE        IVA"+$0D$
+0925 PRECISION 2
+0930 IF TIPOIVA[1,1]=0 THEN GOTO 0960
+0945 LET L$=STR(TIPOIVA[1,1]:"#0.0")+" "+STR(TIPOIVA[1,3]:"###,###,###.##")+" "+STR(TIPOIVA[1,2]-TIPOIVA[1,3]:"######,###.##")
+0950 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+0960 IF TIPOIVA[2,1]=0 THEN GOTO 0990
+0975 LET L$=STR(TIPOIVA[2,1]:"#0.0")+" "+STR(TIPOIVA[2,3]:"###,###,###.##")+" "+STR(TIPOIVA[2,2]-TIPOIVA[2,3]:"######,###.##")
+0980 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+0990 IF TIPOIVA[3,1]=0 THEN GOTO 1020
+0995 LET L$=STR(TIPOIVA[3,1]:"#0.0")+" "+STR(TIPOIVA[3,3]:"###,###,###.##")+" "+STR(TIPOIVA[3,2]-TIPOIVA[3,3]:"######,###.##")
+1010 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+1020 IF TIPOIVA[4,1]=0 THEN GOTO 1050
+1035 LET L$=STR(TIPOIVA[4,1]:"#0.0")+" "+STR(TIPOIVA[4,3]:"###,###,###.##")+" "+STR(TIPOIVA[4,2]-TIPOIVA[4,3]:"######,###.##")
+1040 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+1050 IF TIPOIVA[5,1]=0 THEN GOTO 1080
+1065 LET L$=STR(TIPOIVA[5,1]:"#0.0")+" "+STR(TIPOIVA[5,3]:"###,###,###.##")+" "+STR(TIPOIVA[5,2]-TIPOIVA[5,3]:"######,###.##")
+1070 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+1080 IF TIPOIVA[6,1]=0 THEN GOTO 1110
+1095 LET L$=STR(TIPOIVA[6,1]:"#0.0")+" "+STR(TIPOIVA[6,3]:"###,###,###.##")+" "+STR(TIPOIVA[6,2]-TIPOIVA[6,3]:"######,###.##")
+1100 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+1110 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+1120 WRITE (CANAL)"{spacing=5880;\n}"+$0D$
+1122 WRITE (CANAL)"{8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Tot Vta Grav  ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(TOTVGR:"###,###,##0.00")+$0D$
+1130 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Tot Vta Exe ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(TOTVEX:"###,###,##0.00")+$0D$
+1140 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Iva Inc(*)   ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(T1:"###,###,###.00")+$0D$
+1150 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Ipo Consumo  ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(IPOCON:"###,###,##0.00")+$0D$
+1160 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=y;i=n;c=0;f=Arial;s=10}T O T A L    ........{$j1;a=r;b=y;c=0;f=Arial;s=11}"+WT$+$0D$
+1162 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+1164 WRITE (CANAL)"{spacing=7450;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}"+SCUFE$+$0D$
+1170 EXIT 

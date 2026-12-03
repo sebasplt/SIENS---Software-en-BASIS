@@ -1,0 +1,55 @@
+0010 REM "PLANTILLA CORREO"
+0020 DIM A$[1:15]
+0030 ENTER COR_CORR$,ASUNTO$,TXT$,ERR=0050
+0040 GOTO 0090
+0050 PRINT "error"
+0060 END
+0090 LET EMP$="Siens Pruebas"
+0100 REM "***
+0110 LET A$[1]="$EmailPropio = "+$22$+"enviosiens@hotmail.com"+$22$
+0120 LET A$[2]="$EmailDestino = "+$22$+COR_CORR$+$22$
+0130 LET A$[3]="$Asunto = "+$22$+ASUNTO$+$22$
+0140 LET A$[4]="$Texto = "+$22$+TXT$+$22$
+0150 LET A$[5]="$ServidorSMTP = "+$22$+"smtp-mail.outlook.com"+$22$
+0170 LET A$[6]="$Mensaje = New-Object System.Net.Mail.MailMessage"
+0180 LET A$[7]="$Mensaje.From = $EmailPropio"
+0190 LET A$[8]="$Mensaje.To.Add($EmailDestino)"
+0200 LET A$[9]="$Mensaje.IsBodyHtml = $True"
+0210 LET A$[10]="$Mensaje.Subject = $Asunto"
+0220 LET A$[11]="$Mensaje.Body = $Texto"
+0250 LET A$[12]="$ClienteSMTP = New-Object Net.Mail.SmtpClient($ServidorSMTP, 587)"
+0260 LET A$[13]="$ClienteSMTP.EnableSsl = $true"
+0270 LET A$[14]="$ClienteSMTP.Credentials = New-Object System.Net.NetworkCredential("+$22$+"enviosiens@hotmail.com"+$22$+", "+$22$+"04321s01234*"+$22$+");"
+0280 LET A$[15]="$ClienteSMTP.Send($Mensaje) "
+0290 REM "CREAR .PS1"
+0320 LET AR1$="C:/TEMP/SINADJ"+".Ps1",AR2$="C:/TEMP/SINADJ"+".bat"
+0330 LET SAL=UNT; OPEN (SAL,ERR=0340)AR1$
+0332 CLOSE (SAL)
+0334 ERASE AR1$
+0335 GOTO 0330
+0340 STRING AR1$
+0342 LET SAL=UNT; OPEN (SAL)AR1$
+0380 FOR XX=1 TO 15
+0390 LET RG$=A$[XX]
+0400 WRITE (SAL)RG$+$0D$
+0410 NEXT XX
+0420 CLOSE (SAL)
+0450 LET SAL=UNT; OPEN (SAL,ERR=0480)AR2$
+0455 CLOSE (SAL)
+0460 ERASE AR2$
+0470 GOTO 0450
+0480 STRING AR2$
+0490 LET SAL=UNT; OPEN (SAL)AR2$
+0500 LET RG$="@ECHO OFF"
+0510 WRITE (SAL)RG$+$0D$
+0520 LET RG$="PowerShell.exe -Command "+AR1$
+0530 WRITE (SAL)RG$+$0D$
+0540 LET RG$="exit"
+0550 WRITE (SAL)RG$+$0D$
+0560 CLOSE (SAL)
+0565 WAIT 1
+0570 LET COMA$="CMD /C "+AR2$
+0580 LET A=SCALL(COMA$)
+0610 REM "ERASE AR1$,ERR=0620
+0620 REM "ERASE AR2$,ERR=0700
+0700 EXIT 

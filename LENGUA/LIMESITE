@@ -1,0 +1,40 @@
+0010 REM "REGISTRO DE MOVIMIENTOS EN INVENTARIOS"
+0020 BEGIN 
+0030 PRINT 'CS'
+0040 LET DSK$=ARGV(4)
+0050 LET AIN=UNT
+0055 DIM ARC$[1:21]
+0060 LET ARC$[1]=DSK$+"\SIENS\SFAELECT\archivos-siens\cude\"
+0070 LET ARC$[2]=DSK$+"\SIENS\SFAELECT\archivos-siens\enviados\"
+0080 LET ARC$[3]=DSK$+"\SIENS\SFAELECT\archivos-siens\error-email\"
+0090 LET ARC$[4]=DSK$+"\SIENS\SFAELECT\archivos-siens\error-envio\"
+0100 LET ARC$[5]=DSK$+"\SIENS\SFAELECT\archivos-siens\error-validacion\"
+0110 LET ARC$[6]=DSK$+"\SIENS\SFAELECT\archivos-siens\finalizados\"
+0120 LET ARC$[7]=DSK$+"\SIENS\SFAELECT\archivos-siens\generados\"
+0130 LET ARC$[8]=DSK$+"\SIENS\SFAELECT\archivos-siens\pdf\"
+0140 LET ARC$[9]=DSK$+"\SIENS\SFAELECT\archivos-siens\qr\"
+0150 LET ARC$[10]=DSK$+"\SIENS\SFAELECT\archivos-siens\respuestas\"
+0160 LET ARC$[11]=DSK$+"\SIENS\SFAELECT\archivos-siens\respuestas-invalidas\"
+0170 LET ARC$[12]=DSK$+"\SIENS\SFAELECT\archivos-siens\respuestas-validas\"
+0180 LET ARC$[13]=DSK$+"\SIENS\SFAELECT\archivos-siens\signed\"
+0190 LET ARC$[14]=DSK$+"\SIENS\SFAELECT\archivos-siens\unsigned\"
+0200 LET ARC$[15]=DSK$+"\SIENS\SFAELECT\archivos-siens\validos\"
+0210 LET ARC$[16]=DSK$+"\SIENS\SFAELECT\archivos-siens\zip\"
+0220 LET ARC$[17]=DSK$+"\SIENS\SFAELECT\archivos-siens\cufe\"
+0230 LET ARC$[18]=DSK$+"\SIENS\SFAELECT\notac\"
+0240 LET ARC$[19]=DSK$+"\SIENS\SFAELECT\notad\"
+0250 LET ARC$[20]=DSK$+"\SIENS\SFAELECT\factura\"
+0255 LET ARC$[21]=DSK$+"\SIENS\SFAELECT\fe-siens\log\"
+0270 FOR XX=1 TO 20
+0275 PRINT ARC$[XX]
+0280 LET AA=UNT; OPEN (AA)ARC$[XX]
+0282 READ RECORD(AA,END=0330)A$
+0300 IF A$=$$ OR A$="." OR A$=".." OR A$="..." THEN GOTO 0282
+0305 REM "PRINT A$"
+0310 ERASE ARC$[XX]+A$,ERR=0282
+0320 GOTO 0282
+0330 CLOSE (AA)
+0340 NEXT XX
+0345 INITFILE "JGFADPEN.DAT"
+0350 PRINT "FIN"
+0360 END

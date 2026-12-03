@@ -1,0 +1,131 @@
+0010 SETESC ESC_HDLR; SETERR GEN_ERROR; LET P00$="_merge"; LET WDW_LVL1$=FIN(0); LET WDW_LVL1$=WDW_LVL1$(9,2); REM Save the current wdw level.
+0020 REM " Merge subroutines from a lib. file <_merge>
+0030 REM " _merge
+0040 REM " Modified:  $Date: 2000/01/05 22:15:16 $
+0050 REM "Copyright (C) 1985-2000 BASIS International Ltd.  All rights reserved.
+0060 REM PROGRAM FUNCTION: _merge is called to merge subroutines from a lib.
+0070 REM  file into the current workspace.  The utility first prompts the
+0080 REM  user for the library file to use in the merge.  This file is
+0090 REM  nothing more than a program file with particular set of
+0100 REM  conventions used to recognize the subroutines within.  The 
+0110 REM  convention used is a subroutine starts with
+0120 REM              "REM 0 - [name(24 chars max)]"
+0130 REM  as its first line.  This is called a signature.  The end of the
+0140 REM  subroutine is delimited by the start of the next signature.
+0150 REM      _merge calls on _subget.utl to identify the subroutines to be
+0160 REM  merged, and then calls on _libmge.utl to do the actual merge.  If
+0170 REM  any errors occur, then the operation aborts.  Note, _libmge.utl
+0180 REM  modifies the signature of the original subroutine to be:
+0190 REM          "REM 0 - name (starting_line-ending_line)"
+0200 REM  In this way, _update can be used to update the subroutine in the
+0210 REM  program file if it changes.
+0220 REM 
+0230 SETUP: REM Setup the program.
+0240 LET LIBNAME$=""; REM Required to see if we're passed a library name.
+0250 LET SUB_TEMPLATE$="start_index:U(4), end_index:U(4), sub_name:C(24*=)"
+0260 LET ID$=FID(0)
+0270 REM Get the coordinates of the boundaries screen from FIN(0).
+0280 GOSUB GET_WDW
+0290 REM Create template strings for the format of program lines and
+0300 REM the program file header.
+0310 LET PGM_HDR$="len:U(2), expand:C(1), level:U(1), txt_len:U(2), var_siz:U(2), encrypt:U(1), oem:U(1)"
+0320 DIM SUB_LIST$[60]; REM Maximum number of subr. per lib is 60.
+0330 DIM LINE$:"number:U(2), len:U(2), pgm_lin:C(9*=)"
+0340 DIM SUB_ITEM$:SUB_TEMPLATE$
+0350 DIM LIB_HDR$:PGM_HDR$
+0360 LET LIB_CHAN=UNT; REM Get an unused channel number to open the library file.
+0370 SETERR BAD_ARGLIST
+0380 ENTER LIBNAME$
+0390 BAD_ARGLIST: 
+0400 SETERR GEN_ERROR
+0410 LET PGM$=$04$
+0420 IF LIBNAME$="" THEN GOSUB GET_LIB FI
+0430 IF LIBNAME$="" THEN GOTO END_UTIL
+0440 OPEN (LIB_CHAN,ERR=NOPROG_ERR)LIBNAME$
+0450 READ RECORD(LIB_CHAN,IND=0,SIZ=10)LIB_HDR$
+0460 GOSUB VFY_PGM
+0470 IF IS_PGM=0 THEN GOTO NOPROG_ERR FI
+0480 LET PGMSZ=LIB_HDR.LEN%+DEC($00$+AND(LIB_HDR.EXPAND$,$0F$))*2^16,OFFSET=LIB_HDR.TXT_LEN%+DEC($00$+AND(LIB_HDR.EXPAND$,$F0$))*2^12,SYMBOL_SIZE=PGMSZ-OFFSET-2
+0490 IF SYMBOL_SIZE THEN READ RECORD(LIB_CHAN,IND=OFFSET,SIZ=SYMBOL_SIZE)NAMELIST$ ELSE LET NAMELIST$=$$ FI
+0500 CALL "_subget.utl",ERR=GET_ERRORS,LIB_CHAN,SUB_LIST$[ALL]
+0510 IF SUB_LIST$[0]="" THEN GOTO END_UTIL FI
+0520 PRINT 'WINDOW'(0,0,COL_NUMS,ROW_NUMS,"< MERGING... >",'CS'+'CURSOR'("on")),
+0530 LET I%=0
+0540 WHILE SUB_LIST$[I%]<>""
+0550 LET SUB_ITEM$=SUB_LIST$[I%]
+0560 PRINT "Merging ",SUB_ITEM.SUB_NAME$
+0570 CALL "_libmge.utl",ERR=END_UTIL,LIB_CHAN,SUB_ITEM.START_INDEX%,SUB_ITEM.END_INDEX%,NAMELIST$
+0580 LET I%=I%+1
+0590 WEND
+0600 GOTO END_UTIL
+0610 REM VFY_PGM - Subroutine verifies that the file opened on PGM_CHAN
+0620 REM           is actually a program file.  It does this from the FID
+0630 REM           value and by attempting to list the first line.
+0640 VFY_PGM: 
+0650 LET ID$=FID(LIB_CHAN)
+0660 IF ID$(1,1)=PGM$ THEN LET IS_PGM=1 ELSE LET IS_PGM=0; RETURN FI
+0670 IF LIB_HDR.ENCRYPT% THEN LET IS_PGM=0; RETURN FI
+0680 RETURN 
+0690 REM 0 - (end_util) 9000-9040
+0700 END_UTIL: 
+0710 LET WDW_LVL2$=FIN(0)
+0720 IF WDW_LVL2$(9,2)<>WDW_LVL1$ THEN PRINT 'POP',; GOTO END_UTIL
+0730 LET LIBNAME$=""
+0740 PRINT 'SCROLL'("on")+'CURSOR'("on"),'BE',
+0750 IF ERROR=199 THEN STOP
+0760 IF ERROR THEN EXIT ERROR ELSE EXIT FI
+0770 REM 0 - (get_lib) 10000-10100
+0780 GET_LIB: 
+0790 PRINT 'WINDOW'(INT((COL_NUMS-56)/2),INT((ROW_NUMS-6)/2),56,6,"< ENTER Library Name >",'CS'+'CURSOR'("on")),
+0800 IF LIBNAME$="" THEN LET LIBNAME$="_stdlib" FI
+0810 PRINT @(2,1),"Library:",
+0820 INPUTE (0)13,1,"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","_",LIBNAME$
+0830 PRINT 'POP',
+0840 RETURN 
+0850 REM 0 - (get_wdw) 10400-10470
+0860 GET_WDW: 
+0870 LET FIN$=FIN(0),CUR_COL=ASC(FIN$(1))-ASC(FIN$(5)),CUR_ROW=ASC(FIN$(2))-ASC(FIN$(6)),ROW_NUMS=ASC(FIN$(8)),COL_NUMS=ASC(FIN$(7))
+0880 RETURN 
+0890 REM  General catch-all error handler.
+0900 GEN_ERROR: 
+0910 IF ERR=199 THEN LET ERROR=199; GOTO END_UTIL
+0920 PRINT 'WINDOW'(INT((COL_NUMS-56)/2),INT((ROW_NUMS-6)/2),56,6,"< ERROR >",'CURSOR'("on")),
+0930 ERR_MSG: 
+0940 PRINT @(2,1),"Error "+STR(ERR)+" at line "+STR(TCB(5))+" in < ",P00$," >.",@(2,2),"<CR> to retry or <ESC> to end ...",
+0950 PRINT 'RB','EE',
+0960 READ RECORD(0,SIZ=1)KEY$
+0970 ON POS(KEY$=$0D1B$) GOTO ERR_MSG,RTY_CHOICE,EXT_CHOICE,ERR_MSG
+0980 RTY_CHOICE: 
+0990 PRINT 'CURSOR'("off"),'BE','POP',; RETRY
+1000 EXT_CHOICE: 
+1010 PRINT 'BE','POP',; LET ERROR=ERR; GOTO END_UTIL
+1020 REM  General escape key handling.
+1030 ESC_HDLR: 
+1040 PRINT 'WINDOW'(INT((COL_NUMS-56)/2),INT((ROW_NUMS-6)/2),56,6,"< ESCAPE >",'CURSOR'("on")),
+1050 ESC_MSG: 
+1060 PRINT 'CS',@(0,1),"Escape detected!  Confirm exit with <ESC>",
+1070 PRINT @(0,2),"or <CR> to return ...",
+1080 PRINT 'RB','EE',; READ RECORD(0,SIZ=1)KEY$
+1090 ON POS(KEY$=$0D1B$) GOTO ESC_MSG,RTN_CHOICE,ABORT_CHOICE,ESC_MSG
+1100 RTN_CHOICE: 
+1110 PRINT 'CURSOR'("off"),'BE','POP',; RETURN 
+1120 ABORT_CHOICE: 
+1130 LET ERROR=199; PRINT 'POP',; GOTO END_UTIL
+1140 NOPROG_ERR: 
+1150 PRINT 'WINDOW'(INT((COL_NUMS-56)/2),INT((ROW_NUMS-6)/2),56,6,"< ERROR >",'CS'+'CURSOR'("on")),
+1160 PRINT @(2,1),LIBNAME$," is not a program file!",@(2,2),"Hit any key to exit...",
+1170 PRINT 'RB','EE',; READ RECORD(0,SIZ=1)KEY$
+1180 GOTO END_UTIL
+1190 GET_ERRORS: 
+1200 IF ERR<>62 THEN GOTO END_UTIL FI
+1210 PRINT 'WINDOW'(INT((COL_NUMS-56)/2),INT((ROW_NUMS-6)/2),56,6,"< ERROR >",'CS'+'CURSOR'("on")),
+1220 PRINT @(2,1),LIBNAME$," is not a protected program file!",@(2,2),"Hit any key to exit...",
+1230 PRINT 'RB','EE',; READ RECORD(0,SIZ=1)KEY$
+1240 GOTO END_UTIL
+1250 REM 0 - (bad_device) 60600-60680
+1260 BAD_DEVICE: 
+1270 PRINT 'WINDOW'(INT((COL_NUMS-56)/2),INT((ROW_NUMS-6)/2),56,6,"< ERROR >",'CS'+'CURSOR'("on")),
+1280 PRINT @(2,1),"Error ",STR(ERR)," occurred on channel 0.  The",
+1290 PRINT @(2,2),"device name is ",STR(FID(0)),
+1300 PRINT "Hit any key to exit...",'RB'+'EE',; READ RECORD(0,SIZ=1)KEY$
+1310 GOTO END_UTIL

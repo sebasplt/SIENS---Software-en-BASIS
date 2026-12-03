@@ -1,0 +1,33 @@
+0010 REM " Shell call <_scall>
+0020 REM " _scall
+0030 REM " Modified:  $Date: 2000/01/05 22:15:17 $
+0040 REM "Copyright (C) 1985-2000 BASIS International Ltd.  All rights reserved.
+0050 SETUP: 
+0060 GOSUB ENTERING
+0070 CALL "_scall.pub"
+0080 EXIT: 
+0090 GOTO EXITUTIL
+0100 REM " (exitutil)
+0110 EXITUTIL: 
+0120 GOSUB LEAVING
+0130 IF TCB(13) THEN PRINT 'RM',; EXIT 
+0140 PRINT 'RM','CS',@(26,INT(SCR_ROWS/2)),"* * * End of Processing * * *"
+0150 STOP
+0160 REM 0 - (entering) 50200-50240
+0170 ENTERING: 
+0180 GOSUB SCREENINFO
+0190 LET ABORT=0
+0200 RETURN 
+0210 REM 0 - (leaving) 50300-50350
+0220 LEAVING: 
+0230 IF SCR_COLS=0 THEN RETURN 
+0240 POP_WINS: 
+0250 LET Z$=FIN(0)
+0260 IF DEC(Z$(9,2))<>CURWIN THEN PRINT 'POP',; GOTO POP_WINS
+0270 PRINT 'BE',
+0280 RETURN 
+0290 REM 0 - (screeninfo) 50700-50740
+0300 SCREENINFO: 
+0310 LET SCR_FIN$=FIN(0),SCR_COLS=ASC(SCR_FIN$(3)),SCR_ROWS=ASC(SCR_FIN$(4)),WIN_COLS=ASC(SCR_FIN$(7)),WIN_ROWS=ASC(SCR_FIN$(8)),CURWIN=DEC(SCR_FIN$(9,2))
+0320 IF SCR_ROWS=0 OR SCR_COLS=0 THEN PRINT "Sorry this utility will not work when BBx is in I/O mode."+$0D0A$+"I/O mode means that BBx thinks you are not on a terminal.  If you are on a"+$0D0A$+"terminal, be certain you have proper ALIAS for this terminal device in your"+$0D0A$+"config.bbx file."+$0D0A07070707$,; STOP
+0330 RETURN 

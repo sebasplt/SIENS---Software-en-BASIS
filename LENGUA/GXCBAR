@@ -1,0 +1,68 @@
+0010 REM "GENERAR CODIGO BARRA"
+0020 PRINT 'CS'
+0025 LET AIN=UNT
+0030 ENTER COD$,PROP1$,PROP2$,PROP3$,ERR=0050
+0040 LET LLAMA$="S"; GOTO 0090
+0050 INPUT "CODIGO: ",COD$
+0060 IF COD$="" THEN GOTO SALIDA
+0070 LET ST=LEN(COD$)
+0080 LET PROP1$="DESCRIPCION UNO",PROP2$="Sp",PROP3$="In"
+0090 GOSUB IMPRIME
+0092 LET A=SCALL("CMD.EXE /c  C:/RPV/RPV.EXE "+ARC$+" /e")
+0110 SALIDA: 
+0120 LET AFI=UNT
+0130 FOR XX=AIN TO AFI
+0140 CLOSE (XX,ERR=0150)
+0150 NEXT XX
+0160 IF LLAMA$="S" THEN EXIT ELSE END
+0170 IMPRIME: 
+0180 LET ARC$="C:\AIMPRPV\CODBAR.RPV"
+0190 ERASE ARC$,ERR=0200
+0200 STRING ARC$
+0210 LET LAB=UNT; OPEN (LAB)ARC$
+0211 LET PROP4$=""
+0212 LET PROP4$=STBL("NOMUSUA",ERR=0220)
+0213 LET PROP4$=CVS(PROP4$,3)
+0290 WRITE (LAB)"report_title=reg_vehi (format RPv)"+$0D$
+0310 WRITE (LAB)"PAGEWIDTH=4000"+$0D$
+0320 WRITE (LAB)"barwidth=1"+$0D$
+0330 WRITE (LAB)"$a=150"+$0D$
+0340 WRITE (LAB)"$b=2000"+$0D$
+0345 WRITE (LAB)"$c=4000"+$0D$
+0350 WRITE (LAB)"[header]"+$0D$
+0360 WRITE (LAB)"{c=0;w=4;box=0,0,4080,2200}"+$0D$
+0362 WRITE (LAB)"{spacing=2500;\n}"+$0D$
+0364 WRITE (LAB)"{c=0;w=4;box=0,0,4080,2200}"+$0D$
+0370 WRITE (LAB)"{TOPOFPAGE}"+$0D$
+0375 IF PROP2$<>"Sp" THEN GOTO 0500
+0380 WRITE (LAB)"{spacing=150;\n;$a;b=y;c=9;i=y;f=Arial;s=6}"+PROP2$+"{$b;a=c;b=y;c=9;i=y;f=Arial;s=8}"+PROP1$+"{$c;a=r;b=y;c=9;i=y;f=Arial;s=6}"+PROP3$+$0D$
+0390 WRITE (LAB)"{spacing=150;\n}"+$0D$
+0420 IF ST<5 THEN WRITE (LAB)"{spacing=260;\n;1500;s=30;bar;f=BBX}"+COD$+"{nobar}"+$0D$; GOTO 0470
+0430 IF ST<7 THEN WRITE (LAB)"{spacing=260;\n;1250;s=30;bar;f=BBX}"+COD$+"{nobar}"+$0D$; GOTO 0470
+0440 IF ST<9 THEN WRITE (LAB)"{spacing=260;\n;1000;s=30;bar;f=BBX}"+COD$+"{nobar}+$0D$"; GOTO 0470
+0450 IF ST<10 THEN WRITE (LAB)"{spacing=260;\n;0750;s=30;bar;f=BBX}"+COD$+"{nobar}+$0D$"; GOTO 0470
+0455 IF ST<15 THEN WRITE (LAB)"{spacing=260;\n;0500;s=30;bar;f=BBX}"+COD$+"{nobar}+$0D$"; GOTO 0470
+0480 WRITE (LAB)"{spacing=1450;\n;b=n;c=9;f=BBX;s=10}{DATE}{1100;a=c;b=n;c=0;f=Arial;s=7}{TIME}{$c;a=r;b=y;c=9;f=BBX;s=7}"+PROP4$+$0D$
+0482 WRITE (LAB)"[data]"+$0D$
+0485 CLOSE (LAB)
+0490 RETURN 
+0500 WRITE (LAB)"{spacing=150;\n;$a;b=y;c=9;i=y;f=Arial;s=6}"+PROP2$+"{$b;a=c;b=y;c=9;i=y;f=Arial;s=8}"+PROP1$+$0D$
+0502 WRITE (LAB)"{spacing=150;\n}"+$0D$
+0504 IF ST<5 THEN WRITE (LAB)"{spacing=260;\n;1500;s=30;bar;f=BBX}"+COD$+"{nobar}"+$0D$; GOTO 0514
+0506 IF ST<7 THEN WRITE (LAB)"{spacing=260;\n;1250;s=30;bar;f=BBX}"+COD$+"{nobar}"+$0D$; GOTO 0514
+0508 IF ST<9 THEN WRITE (LAB)"{spacing=260;\n;1000;s=30;bar;f=BBX}"+COD$+"{nobar}+$0D$"; GOTO 0514
+0510 IF ST<10 THEN WRITE (LAB)"{spacing=260;\n;0750;s=30;bar;f=BBX}"+COD$+"{nobar}+$0D$"; GOTO 0514
+0512 IF ST<15 THEN WRITE (LAB)"{spacing=260;\n;0500;s=30;bar;f=BBX}"+COD$+"{nobar}+$0D$"; GOTO 0514
+0514 WRITE (LAB)"{spacing=1450;\n;b=n;c=9;f=BBX;s=10}{DATE}{1100;a=c;b=n;c=0;f=Arial;s=7}{TIME}{$c;a=r;b=y;c=9;f=BBX;s=7}"+PROP4$+$0D$
+0600 REM "WRITE (LAB)"{TOPOFPAGE}"+$0D$
+0602 WRITE (LAB)"{spacing=650;\n;$a;b=y;c=9;i=y;f=Arial;s=6}"+"Cl"+"{$b;a=c;b=y;c=9;i=y;f=Arial;s=8}"+PROP1$+$0D$
+0604 WRITE (LAB)"{spacing=150;\n}"+$0D$
+0606 IF ST<5 THEN WRITE (LAB)"{spacing=260;\n;1500;s=30;bar;f=BBX}"+PROP3$+"{nobar}"+$0D$; GOTO 0616
+0608 IF ST<7 THEN WRITE (LAB)"{spacing=260;\n;1250;s=30;bar;f=BBX}"+PROP3$+"{nobar}"+$0D$; GOTO 0616
+0610 IF ST<9 THEN WRITE (LAB)"{spacing=260;\n;1000;s=30;bar;f=BBX}"+PROP3$+"{nobar}+$0D$"; GOTO 0616
+0612 IF ST<10 THEN WRITE (LAB)"{spacing=260;\n;0750;s=30;bar;f=BBX}"+PROP3$+"{nobar}+$0D$"; GOTO 0616
+0614 IF ST<15 THEN WRITE (LAB)"{spacing=260;\n;0500;s=30;bar;f=BBX}"+PROP3$+"{nobar}+$0D$"; GOTO 0616
+0616 WRITE (LAB)"{spacing=1450;\n;b=n;c=9;f=BBX;s=10}{DATE}{1100;a=c;b=n;c=0;f=Arial;s=7}{TIME}{$c;a=r;b=y;c=9;f=BBX;s=7}"+PROP4$+$0D$
+0620 WRITE (LAB)"[data]"+$0D$
+0622 CLOSE (LAB)
+0624 RETURN 

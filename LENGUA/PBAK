@@ -1,0 +1,3 @@
+0010 REM "CONSULTA AL MAESTRO" 
+0400 LET P1$="nircmd.exe shortcut "+$22$+"C:\SIENS\VPRO5\VPRO5.EXE "+$22$+" ~$folder.desktop$ "+" "+$22$+"Backup Descargado"+$22$+" "+$22$+"-tT0 -nT0 -m4096 -q -cC:\siens\VPRO5\configg.BBX  ENTRADA - 91F COM1 COM1BBGS C: C:/SERV1.LOG C:\ZBACKUP\DATOS\  C:/ANSIENS/LENGUA/ C:\BACKUP_AC  N C:\2STEMP\"+$22$+" C:\SIENS\VPRO5\backup1.ico"
+0437 LET A=SCALL("CMD.EXE /C "+P1$)

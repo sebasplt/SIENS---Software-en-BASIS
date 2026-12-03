@@ -1,0 +1,278 @@
+0010 REM "EJECUTORIA FACTURA_ELETRO"
+0015 BEGIN 
+0016 PRINT 'CS'
+0017 GOTO LEE
+0020 INICIO: 
+0030 ENTER AXML
+0040 GOSUB DEF_CONTE
+0050 DIM TTA$[1:4]
+0060 PRINT 'CS'
+0070 FOR XX=1 TO 453
+0080 LET TTA$[1]=TT$[XX,1],TTA$[2]=TT$[XX,2],TTA$[3]=TT$[XX,3],TTA$[4]=TT$[XX,4]
+0110 WRITE (AXML,IND=XX)TTA$[ALL]
+0120 NEXT XX
+0130 EXIT 
+0140 DEF_CONTE: 
+0150 DIM TT$[1:453,1:4]
+0160 LET TT$[1,1]="<?xml version="+$22$+"1.0"+$22$+" encoding="+$22$+"utf-8"+$22$+"?>"
+0170 LET TT$[2,1]="<Invoice xmlns="+$22$+"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"+$22$+" xmlns:cac="+$22$+"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"+$22$+" xmlns:cbc="+$22$+"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"+$22$+" xmlns:ds="+$22$+"http://www.w3.org/2000/09/xmldsig#"+$22$+" xmlns:ext="+$22$+"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2"+$22$+" xmlns:sts="+$22$+"dian:gov:co:facturaelectronica:Structures-2-1"+$22$+" xmlns:xades="+$22$+"http://uri.etsi.org/01903/v1.3.2#"+$22$+" xmlns:xades141="+$22$+"http://uri.etsi.org/01903/v1.4.1#"+$22$+" xmlns:xsi="+$22$+"http://www.w3.org/2001/XMLSchema-instance"+$22$+" New_Attribute="+$22$+""+$22$+" xsi:schemaLocation="+$22$+"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2 http://docs.oasis-open.org/ubl/os-UBL-2.1/xsd/maindoc/UBL-Invoice-2.1.xsd"+$22$+">"
+0180 LET TT$[3,1]="<ext:UBLExtensions>"
+0190 LET TT$[242,1]="</ext:UBLExtensions>"
+0200 LET TT$[243,1]="<cbc:UBLVersionID>UBL 2.1</cbc:UBLVersionID>"
+0210 LET TT$[244,1]="<cbc:CustomizationID>05</cbc:CustomizationID>"
+0220 LET TT$[245,1]="<cbc:ProfileID>DIAN 2.1</cbc:ProfileID>"
+0230 LET TT$[246,1]="<cbc:ProfileExecutionID>1</cbc:ProfileExecutionID>"
+0240 LET TT$[247,1]="<cbc:ID>",TT$[247,3]="</cbc:ID>"
+0250 LET TT$[248,1]="<cbc:UUID schemeID="+$22$+"1"+$22$+" schemeName="+$22$+"CUFE-SHA384"+$22$+"></cbc:UUID>"
+0260 LET TT$[249,1]="<cbc:IssueDate>",TT$[249,3]="</cbc:IssueDate>"
+0270 LET TT$[250,1]="<cbc:IssueTime>",TT$[250,3]="</cbc:IssueTime>"
+0280 LET TT$[251,1]="<cbc:InvoiceTypeCode>01</cbc:InvoiceTypeCode>"
+0290 LET TT$[252,1]="<cbc:Note>",TT$[252,3]="</cbc:Note>"
+0300 LET TT$[253,1]="<cbc:DocumentCurrencyCode>COP</cbc:DocumentCurrencyCode>"
+0310 LET TT$[254,1]="<cbc:LineCountNumeric>",TT$[254,3]="</cbc:LineCountNumeric>"
+0320 LET TT$[255,1]="<cac:AccountingSupplierParty>"
+0330 LET TT$[256,1]="<cbc:AdditionalAccountID schemeAgencyID="+$22$+"195"+$22$+">",TT$[256,3]="</cbc:AdditionalAccountID>"
+0340 LET TT$[257,1]="<cac:Party>"
+0350 LET TT$[258,1]="<cbc:IndustryClassificationCode>",TT$[258,3]="</cbc:IndustryClassificationCode>"
+0360 LET TT$[259,1]="<cac:PartyName>"
+0370 LET TT$[260,1]="<cbc:Name>",TT$[260,3]="</cbc:Name>"
+0380 LET TT$[261,1]="</cac:PartyName>"
+0390 LET TT$[262,1]="<cac:PhysicalLocation>"
+0400 LET TT$[263,1]="<cac:Address>"
+0410 LET TT$[264,1]="<cbc:ID>",TT$[264,3]="</cbc:ID>"
+0420 LET TT$[265,1]="<cbc:CityName>",TT$[265,3]="</cbc:CityName>"
+0430 LET TT$[266,1]="<cbc:CountrySubentity>",TT$[266,3]="</cbc:CountrySubentity>"
+0440 LET TT$[267,1]="<cbc:CountrySubentityCode>",TT$[267,3]="</cbc:CountrySubentityCode>"
+0450 LET TT$[268,1]="<cac:AddressLine>"
+0460 LET TT$[269,1]="<cbc:Line/>"
+0470 LET TT$[270,1]="</cac:AddressLine>"
+0480 LET TT$[271,1]="<cac:Country>"
+0490 LET TT$[272,1]="<cbc:IdentificationCode>",TT$[272,3]="</cbc:IdentificationCode>"
+0500 LET TT$[273,1]="<cbc:Name languageID="+$22$+"es"+$22$+">",TT$[273,3]="</cbc:Name>"
+0510 LET TT$[274,1]="</cac:Country>"
+0520 LET TT$[275,1]="</cac:Address>"
+0530 LET TT$[276,1]="</cac:PhysicalLocation>"
+0540 LET TT$[277,1]="<cac:PartyTaxScheme>"
+0550 LET TT$[278,1]="<cbc:RegistrationName>",TT$[278,3]="</cbc:RegistrationName>"
+0555 REM ************************************schemeID="+$22$+"7"+$22$+"***DIGITO VERIFICACION EMISOR MANUAL -OSCAR
+0560 LET TT$[279,1]="<cbc:CompanyID schemeID="+$22$+"4"+$22$+" schemeName="+$22$+"31"+$22$+" schemeAgencyName="+$22$+"CO, DIAN (Direcci&#243;n de Impuestos y Aduanas Nacionales)"+$22$+" schemeAgencyID="+$22$+"195"+$22$+">",TT$[279,3]="</cbc:CompanyID>"
+0570 LET TT$[280,1]="<cbc:TaxLevelCode listName=",TT$[280,2]="",TT$[280,3]="</cbc:TaxLevelCode>"
+0580 LET TT$[281,1]="<cac:RegistrationAddress>"
+0590 LET TT$[282,1]="<cbc:ID>",TT$[282,3]="</cbc:ID>"
+0600 LET TT$[283,1]="<cbc:CityName>",TT$[283,3]="</cbc:CityName>"
+0610 LET TT$[284,1]="<cbc:CountrySubentity>",TT$[284,3]="</cbc:CountrySubentity>"
+0620 LET TT$[285,1]="<cbc:CountrySubentityCode>",TT$[285,3]="</cbc:CountrySubentityCode>"
+0630 LET TT$[286,1]="<cac:AddressLine>"
+0640 LET TT$[287,1]="<cbc:Line>",TT$[287,3]="</cbc:Line>"
+0650 LET TT$[288,1]="</cac:AddressLine>"
+0660 LET TT$[289,1]="<cac:Country>"
+0670 LET TT$[290,1]="<cbc:IdentificationCode>",TT$[290,3]="</cbc:IdentificationCode>"
+0680 LET TT$[291,1]="<cbc:Name languageID="+$22$+"es"+$22$+">",TT$[291,3]="</cbc:Name>"
+0690 LET TT$[292,1]="</cac:Country>"
+0700 LET TT$[293,1]="</cac:RegistrationAddress>"
+0710 LET TT$[294,1]="<cac:TaxScheme>"
+0720 LET TT$[295,1]="<cbc:ID>",TT$[295,3]="</cbc:ID>"
+0730 LET TT$[296,1]="<cbc:Name>",TT$[296,3]="</cbc:Name>"
+0740 LET TT$[297,1]="</cac:TaxScheme>"
+0750 LET TT$[298,1]="</cac:PartyTaxScheme>"
+0760 LET TT$[299,1]="<cac:PartyLegalEntity>"
+0770 LET TT$[300,1]="<cbc:RegistrationName>",TT$[300,3]="</cbc:RegistrationName>"
+0775 REM ************************************schemeID="+$22$+"7"+$22$+"***DIGITO VERIFICACION EMISOR MANUAL -OSCAR
+0780 LET TT$[301,1]="<cbc:CompanyID schemeAgencyID="+$22$+"195"+$22$+" schemeAgencyName="+$22$+"CO, DIAN (Direcci&#243;n de Impuestos y Aduanas Nacionales)"+$22$+" schemeID="+$22$+"4"+$22$+" schemeName="+$22$+"31"+$22$+">",TT$[301,3]="</cbc:CompanyID>"
+0790 LET TT$[302,1]="<cac:CorporateRegistrationScheme>"
+0800 LET TT$[303,1]="<cbc:ID>",TT$[303,3]="</cbc:ID>"
+0810 LET TT$[305,1]="</cac:CorporateRegistrationScheme>"
+0820 LET TT$[306,1]="</cac:PartyLegalEntity>"
+0830 LET TT$[307,1]="<cac:Contact>"
+0840 LET TT$[308,1]="<cbc:Name>",TT$[308,3]="</cbc:Name>"
+0850 LET TT$[309,1]="<cbc:Telephone>",TT$[309,3]="</cbc:Telephone>"
+0860 LET TT$[310,1]="<cbc:ElectronicMail>",TT$[310,3]="</cbc:ElectronicMail>"
+0870 LET TT$[311,1]="</cac:Contact>"
+0880 LET TT$[312,1]="</cac:Party>"
+0890 LET TT$[313,1]="</cac:AccountingSupplierParty>"
+0900 LET TT$[314,1]="<cac:AccountingCustomerParty>"
+0910 LET TT$[315,1]="<cbc:AdditionalAccountID>",TT$[315,3]="</cbc:AdditionalAccountID>"
+0920 LET TT$[316,1]="<cac:Party>"
+0930 LET TT$[317,1]="<cac:PartyName>"
+0940 LET TT$[318,1]="<cbc:Name>",TT$[318,3]="</cbc:Name>"
+0950 LET TT$[321,1]="</cac:PartyName>"
+0960 LET TT$[322,1]="<cac:PhysicalLocation>"
+0970 LET TT$[323,1]="<cac:Address>"
+0980 LET TT$[324,1]="<cbc:ID>",TT$[324,3]="</cbc:ID>"
+0990 LET TT$[325,1]="<cbc:CityName>",TT$[325,3]="</cbc:CityName>"
+1000 LET TT$[326,1]="<cbc:CountrySubentity>",TT$[326,3]="</cbc:CountrySubentity>"
+1010 LET TT$[327,1]="<cbc:CountrySubentityCode>",TT$[327,3]="</cbc:CountrySubentityCode>"
+1020 LET TT$[316,1]="<cac:Party>"
+1030 LET TT$[328,1]="<cac:AddressLine>"
+1040 LET TT$[329,1]="<cbc:Line>",TT$[329,3]="</cbc:Line>"
+1050 LET TT$[330,1]="</cac:AddressLine>"
+1060 LET TT$[331,1]="<cac:Country>"
+1070 LET TT$[332,1]="<cbc:IdentificationCode>",TT$[332,3]="</cbc:IdentificationCode>"
+1080 LET TT$[333,1]="<cbc:Name languageID="+$22$+"es"+$22$+">",TT$[333,3]="</cbc:Name>"
+1090 LET TT$[334,1]="</cac:Country>"
+1100 LET TT$[335,1]="</cac:Address>"
+1110 LET TT$[336,1]="</cac:PhysicalLocation>"
+1120 LET TT$[337,1]="<cac:PartyTaxScheme>"
+1130 LET TT$[338,1]="<cbc:RegistrationName>",TT$[338,3]="</cbc:RegistrationName>"
+1140 LET TT$[339,1]="<cbc:CompanyID schemeAgencyName="+$22$+"CO, DIAN (Direcci&#243;n de Impuestos y Aduanas Nacionales)"+$22$+" schemeAgencyID="+$22$+"195"+$22$+" schemeName="+$22$+"31"+$22$+" schemeID=",TT$[339,2]="",TT$[339,3]="</cbc:CompanyID>"
+1150 LET TT$[340,1]="<cbc:TaxLevelCode listName=",TT$[340,2]="",TT$[340,3]="</cbc:TaxLevelCode>"
+1160 LET TT$[341,1]="<cac:RegistrationAddress>"
+1170 LET TT$[342,1]="<cbc:ID>",TT$[342,3]="</cbc:ID>"
+1180 LET TT$[343,1]="<cbc:CityName>",TT$[343,3]="</cbc:CityName>"
+1190 LET TT$[344,1]="<cbc:CountrySubentity>",TT$[344,3]="</cbc:CountrySubentity>"
+1200 LET TT$[345,1]="<cbc:CountrySubentityCode>",TT$[345,3]="</cbc:CountrySubentityCode>"
+1210 LET TT$[346,1]="<cac:AddressLine>"
+1220 LET TT$[347,1]="<cbc:Line>",TT$[347,3]="</cbc:Line>"
+1230 LET TT$[348,1]="</cac:AddressLine>"
+1240 LET TT$[349,1]="<cac:Country>"
+1250 LET TT$[350,1]="<cbc:IdentificationCode>",TT$[350,3]="</cbc:IdentificationCode>"
+1260 LET TT$[351,1]="<cbc:Name languageID="+$22$+"es"+$22$+">",TT$[351,3]="</cbc:Name>"
+1270 LET TT$[352,1]="</cac:Country>"
+1280 LET TT$[353,1]="</cac:RegistrationAddress>"
+1290 LET TT$[354,1]="<cac:TaxScheme>"
+1300 LET TT$[355,1]="<cbc:ID>ZZ</cbc:ID>"
+1310 LET TT$[356,1]="<cbc:Name>No aplica</cbc:Name>"
+1320 LET TT$[357,1]="</cac:TaxScheme>"
+1330 LET TT$[358,1]="</cac:PartyTaxScheme>"
+1340 LET TT$[359,1]="<cac:PartyLegalEntity>"
+1350 LET TT$[360,1]="<cbc:RegistrationName>",TT$[360,3]="</cbc:RegistrationName>"
+1360 LET TT$[361,1]="<cbc:CompanyID schemeAgencyName="+$22$+"CO, DIAN (Direcci&#243;n de Impuestos y Aduanas Nacionales)"+$22$+" schemeAgencyID="+$22$+"195"+$22$+" schemeName="+$22$+"31"+$22$+" schemeID=",TT$[361,2]="",TT$[361,3]="</cbc:CompanyID>"
+1370 LET TT$[364,1]="</cac:PartyLegalEntity>"
+1380 LET TT$[365,1]="<cac:Contact>"
+1390 LET TT$[366,1]="<cbc:Name>",TT$[366,3]="</cbc:Name>"
+1400 LET TT$[367,1]="<cbc:Telephone>",TT$[367,3]="</cbc:Telephone>"
+1410 LET TT$[368,1]="<cbc:ElectronicMail>",TT$[368,3]="</cbc:ElectronicMail>"
+1420 LET TT$[369,1]="</cac:Contact>"
+1430 LET TT$[370,1]="</cac:Party>"
+1440 LET TT$[371,1]="</cac:AccountingCustomerParty>"
+1450 LET TT$[372,1]="<cac:PaymentMeans>"
+1460 LET TT$[373,1]="<cbc:ID>",TT$[373,3]="</cbc:ID>"
+1470 LET TT$[374,1]="<cbc:PaymentMeansCode>",TT$[374,3]="</cbc:PaymentMeansCode>"
+1480 LET TT$[375,1]="<cbc:PaymentDueDate>",TT$[375,3]="</cbc:PaymentDueDate>"
+1482 LET TT$[376,1]="</cac:PaymentMeans>"
+1484 LET TT$[377,1]="<cac:AllowanceCharge>"
+1486 LET TT$[378,1]="<cbc:ID>1</cbc:ID>"
+1488 LET TT$[379,1]="<cbc:ChargeIndicator>false</cbc:ChargeIndicator>"
+1490 LET TT$[380,1]="<cbc:AllowanceChargeReasonCode>00</cbc:AllowanceChargeReasonCode>"
+1491 LET TT$[381,1]="<cbc:AllowanceChargeReason>Descuento</cbc:AllowanceChargeReason>"
+1492 LET TT$[382,1]="<cbc:MultiplierFactorNumeric>0.00</cbc:MultiplierFactorNumeric>"
+1493 LET TT$[383,1]="<cbc:Amount currencyID="+$22$+"COP"+$22$+">0.00</cbc:Amount>"
+1494 LET TT$[384,1]="<cbc:BaseAmount currencyID="+$22$+"COP"+$22$+">0.00</cbc:BaseAmount>"
+1495 LET TT$[385,1]="</cac:AllowanceCharge>"
+1500 LET TT$[386,1]="<cac:TaxTotal>"
+1510 LET TT$[387,1]="<cbc:TaxAmount currencyID="+$22$+"COP"+$22$+">",TT$[387,3]="</cbc:TaxAmount>"
+1520 REM -------------------IMPUESTOS-------------
+1530 LET TT$[391,1]="</cac:TaxTotal>"
+1540 LET TT$[392,1]="<cac:LegalMonetaryTotal>"
+1550 LET TT$[393,1]="<cbc:LineExtensionAmount currencyID="+$22$+"COP"+$22$+">",TT$[393,3]="</cbc:LineExtensionAmount>"
+1560 LET TT$[394,1]="<cbc:TaxExclusiveAmount currencyID="+$22$+"COP"+$22$+">",TT$[394,3]="</cbc:TaxExclusiveAmount>"
+1570 LET TT$[395,1]="<cbc:TaxInclusiveAmount currencyID="+$22$+"COP"+$22$+">",TT$[395,3]="</cbc:TaxInclusiveAmount>"
+1580 LET TT$[398,1]="<cbc:PayableAmount currencyID="+$22$+"COP"+$22$+">",TT$[398,3]="</cbc:PayableAmount>"
+1590 LET TT$[399,1]="</cac:LegalMonetaryTotal>"
+1600 RETURN 
+1610 ACTUALIZA: 
+1620 DIM TTA$[1:4],TCON$[1:80,1:4]
+1630 ENTER AXML,P,TCON$[ALL],WP1,WP2
+1640 FOR XX=1 TO P
+1650 LET INDI=NUM(TCON$[XX,1])
+1655 DIM TTA$[1:4]
+1660 READ (AXML,IND=INDI)TTA$[ALL]
+1670 LET TTA$[2]=TCON$[XX,2],TTA$[3]=TCON$[XX,3]+TTA$[3]
+1680 WRITE (AXML,IND=INDI)TTA$[ALL]
+1690 NEXT XX
+1700 EXIT 
+1710 CREA_XLM: 
+1720 DIM WTIPOIVA[1:6,1:4]
+1730 ENTER AXML,ARCXML$,ARCARTI$,ARCARTI2$,TOTVEX,WTIPOIVA[ALL],T0,PORIPO,IPOCON,ARCXMLDEF$
+1740 LET P=POS(".IND"=ARCXML$)
+1750 LET XMFINAL$=ARCXML$(1,P-1)+".xml",ARCXMLDEF$=XMFINAL$
+1760 LET XMF=UNT; OPEN (XMF,ERR=1800)XMFINAL$
+1770 CLOSE (XMF)
+1780 RENAME XMFINAL$ TO XMFINAL$+STR(TIM)
+1790 GOTO 1760
+1800 ERASE XMFINAL$,ERR=1810
+1810 STRING XMFINAL$
+1820 LET XMF=UNT; OPEN (XMF)XMFINAL$
+1830 FOR XX=1 TO 387
+1832 DIM TTA$[1:4]
+1834 READ (AXML,IND=XX)TTA$[ALL]
+1836 LET LL$=$$
+1838 FOR ZZ=1 TO 4
+1840 LET LL$=LL$+TTA$[ZZ]
+1842 NEXT ZZ
+1844 IF LEN(LL$)=0 THEN GOTO 1848
+1846 WRITE (XMF)LL$+$0D$
+1848 NEXT XX
+1850 IF IPOCON<>0 THEN GOTO 2100
+1852 IF TOTVEX=0 THEN GOTO 1940
+1900 REM ********NO gravada********
+1902 WRITE (XMF)"<cac:TaxSubtotal>"
+1904 WRITE (XMF)"<cbc:TaxableAmount currencyID="+$22$+"COP"+$22$+">"+STR(TOTVEX)+".00"+"</cbc:TaxableAmount>"
+1906 WRITE (XMF)"<cbc:TaxAmount currencyID="+$22$+"COP"+$22$+">"+STR(0)+".00"+"</cbc:TaxAmount>"
+1908 WRITE (XMF)"<cac:TaxCategory>"
+1910 WRITE (XMF)"<cbc:Percent>"+STR(0)+".00"+"</cbc:Percent>"
+1912 WRITE (XMF)"<cac:TaxScheme>"
+1914 WRITE (XMF)"<cbc:ID>01</cbc:ID>"
+1916 WRITE (XMF)"<cbc:Name>IVA</cbc:Name>"
+1918 WRITE (XMF)"</cac:TaxScheme>"
+1920 WRITE (XMF)"</cac:TaxCategory>"
+1922 WRITE (XMF)"</cac:TaxSubtotal>"
+1940 REM "*********I V A S **********
+1950 FOR J=1 TO 6
+1960 IF WTIPOIVA[J,1]=0 THEN GOTO 2080
+1970 WRITE (XMF)"<cac:TaxSubtotal>"
+1980 WRITE (XMF)"<cbc:TaxableAmount currencyID="+$22$+"COP"+$22$+">"+STR(WTIPOIVA[J,2])+".00"+"</cbc:TaxableAmount>"
+1990 WRITE (XMF)"<cbc:TaxAmount currencyID="+$22$+"COP"+$22$+">"+STR(WTIPOIVA[J,3])+".00"+"</cbc:TaxAmount>"
+2000 WRITE (XMF)"<cac:TaxCategory>"
+2010 WRITE (XMF)"<cbc:Percent>"+STR(WTIPOIVA[J,1])+".00"+"</cbc:Percent>"
+2020 WRITE (XMF)"<cac:TaxScheme>"
+2030 WRITE (XMF)"<cbc:ID>01</cbc:ID>"
+2040 WRITE (XMF)"<cbc:Name>IVA</cbc:Name>"
+2050 WRITE (XMF)"</cac:TaxScheme>"
+2060 WRITE (XMF)"</cac:TaxCategory>"
+2070 WRITE (XMF)"</cac:TaxSubtotal>"
+2080 NEXT J
+2090 GOTO 2220
+2100 REM ********IPO CONSUMO ************
+2110 WRITE (XMF)"<cac:TaxSubtotal>"
+2120 WRITE (XMF)"<cbc:TaxableAmount currencyID="+$22$+"COP"+$22$+">"+STR(T0-IPOCON)+".00"+"</cbc:TaxableAmount>"
+2130 WRITE (XMF)"<cbc:TaxAmount currencyID="+$22$+"COP"+$22$+">"+STR(IPOCON)+".00"+"</cbc:TaxAmount>"
+2140 WRITE (XMF)"<cac:TaxCategory>"
+2150 WRITE (XMF)"<cbc:Percent>"+STR(PORIPO)+".00"+"</cbc:Percent>"
+2160 WRITE (XMF)"<cac:TaxScheme>"
+2170 WRITE (XMF)"<cbc:ID>04</cbc:ID>"
+2180 WRITE (XMF)"<cbc:Name>INC</cbc:Name>"
+2190 WRITE (XMF)"</cac:TaxScheme>"
+2200 WRITE (XMF)"</cac:TaxCategory>"
+2210 WRITE (XMF)"</cac:TaxSubtotal>"
+2220 FOR XX=391 TO 399
+2230 DIM TTA$[1:4]
+2240 READ (AXML,IND=XX)TTA$[ALL]
+2250 LET LL$=$$
+2260 FOR ZZ=1 TO 4
+2270 LET LL$=LL$+TTA$[ZZ]
+2280 NEXT ZZ
+2290 IF LEN(LL$)=0 THEN GOTO 2310
+2300 WRITE (XMF)LL$+$0D$
+2310 NEXT XX
+2320 LET TX=UNT; OPEN (TX)ARCARTI$
+2330 READ (TX,END=2370)A$
+2340 IF A$=$$ THEN GOTO 2330
+2350 WRITE (XMF)A$+$0D$
+2360 GOTO 2330
+2470 LET TX2=UNT; OPEN (TX2)ARCARTI2$
+2480 READ (TX2,END=2520)A$
+2490 IF A$=$$ THEN GOTO 2480
+2500 WRITE (XMF)A$+$0D$
+2510 GOTO 2480
+2520 WRITE (XMF)"</Invoice>"
+2530 EXIT 
+30000 LEE: 
+30010 OPEN (2)"C:\DOC_ELEC\FACT\CLI_99999999\face_f0019182020003B023532.IND"
+30020 READ (2,END=40000)TD$
+30030 PRINT "REG=",R," ",TD$
+30035 INPUT *
+30037 LET R=R+1
+30040 GOTO 30020
+33005 LET R=1
+40000 END

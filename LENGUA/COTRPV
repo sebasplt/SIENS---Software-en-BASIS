@@ -1,0 +1,171 @@
+0010 REM "PROGRAMA RPV"
+0020 BEGIN 
+0030 IOLIST IDENCLI$,IDEBCLI$,IDEMCLI$,NOMCLI$,SEXO$,FECNACC$,DIRCL$,CIUCLI$,TELCLI$,UBICACLI$,FEINGCLI$,RECOPOR$,PERHOG,FRECU,CTASH,CTASN,NOMNEG$,DIRNEG$,TELNEG$,TIPCLI$,CLACLI$,PROCLI$,FECULCO$,FECANCO$,CODCAR$,ESTADO$,TELCLI2$,EMAIL$,FULCORTE$,FULCORTEAN$,FAHIST,PHISTRED,VPHISTRED,PDF$,FAELE$,REMI$
+0040 IOLIST NIT$,DV_NIT$,TDOC$,REGIM$,TXTEXPL$,RESNRO$,FECEXP$,VIGEN,FECVEN$,CODRES$,PREFIJO$,NRO_INIC,NRO_FINA,NRO_ACT,PED_ACT,USUARIO$,F_ACTU$,H_ACTU$,CON_FACT,RESPFIS$,ACTVECO$,RAZON$,DIRCC$,TELF$,CORREO$,PAIS$,UBICAEMP$,CODPOS$,NOMSOF$,PINSOF$,IDSOF$,CLAVETEC$,CERTIFIDG$
+0050 LET ACLI=UNT; OPEN (ACLI)"JGMSMAES.DAT"
+0060 LET ARES=UNT; OPEN (ARES)"JGFAREDI.DAT"
+0070 READ (ARES,IND=5)IOL=0040
+0080 LET RESD$=CVS(TXTEXPL$,3)+":"+CVS(RESNRO$,3)+" De "+FECEXP$(1,4)+"-"+FECEXP$(5,2)+"-"+FECEXP$(7,2)+" Del "+CVS(PREFIJO$,3)+STR(NRO_INIC)+" Al "+CVS(PREFIJO$,3)+STR(NRO_FINA)+" Vigencia "+STR(INT(VIGEN/30))+" Meses"
+0090 LET IDEUS$="1104415918",VEND$="00 VTAS DIRECTAS"
+0100 LET FAC$="SETP990000196"
+0110 READ (ACLI,KEY=IDEUS$)IOL=0030
+0120 LET NOMUS$=NOMCLI$,CCAR$=CODCAR$
+0130 LET ARCRPV$="C:/TEMP/NOTAS.rpv"
+0140 ERASE ARCRPV$,ERR=0150
+0150 STRING ARCRPV$
+0160 LET CANAL=UNT; OPEN (CANAL)ARCRPV$
+0170 GOSUB 10040
+0180 LET A=SCALL("CMD.EXE /c C:/siens/RPV.EXE "+ARCRPV$+" /e")
+0190 END
+10000 REM 10000
+10010 CREA_ENCA: 
+10020 ENTER ARESU,LLAV_RES,CANAL,FAC$,PED$,FFA$,FVC$,IDEUS$,VEND$,TERM$,HORA$,OBSER$,FPAG$,DPAG$,REMISION$,ERR=10030
+10030 IOLIST NIT$,DV_NIT$,TDOC$,REGIM$,TXTEXPL$,RESNRO$,FECEXP$,VIGEN,FECVEN$,CODRES$,PREFIJO$,NRO_INIC,NRO_FINA,NRO_ACT,PED_ACT,USUARIO$,F_ACTU$,H_ACTU$,CON_FACT,RESPFIS$,ACTVECO$,RAZON$,DIRCC$,TELF$,CORREO$,PAIS$,UBICAEMP$,CODPOS$,NOMSOF$,PINSOF$,IDSOF$,CLAVETEC$,CERTIFIDG$
+10040 LET LOC=UNT; OPEN (LOC)"JGUTDEPA.DAT"
+10050 REM "Ubicacion datos Resolucion"
+10060 READ (ARESU,IND=10,TIM=0,ERR=10150)IOL=10030
+10070 LET RESD$=CVS(TXTEXPL$,3)+":"+CVS(RESNRO$,3)+" De "+FECEXP$(1,4)+"-"+FECEXP$(5,2)+"-"+FECEXP$(7,2)+" Del "+CVS(PREFIJO$,3)+STR(NRO_INIC)+" Al "+CVS(PREFIJO$,3)+STR(NRO_FINA)+" Vigencia "+STR(INT(VIGEN/30))+" Meses"
+10080 LET LOC=UNT; OPEN (LOC)"JGUTDEPA.DAT"
+10090 READ (LOC,KEY=UBICAEMP$(1,2))NUMDEP$,NOMDEP$
+10100 REM "Datos del Usuario"
+10110 LET ACLI=UNT; OPEN (ACLI)"JGMSMAES.DAT"
+10120 READ (ACLI,KEY=IDEUS$)IOL=0030
+10130 READ (LOC,KEY=UBICACLI$(1,2))UNUMDEP$,UNOMDEP$
+10140 LET UNOMDEP$=CVS(UNOMDEP$,3)
+10150 CLOSE (LOC)
+10160 LET LOC=UNT; OPEN (LOC)"JGUTMUNI.DAT"
+10170 READ (LOC,KEY=UBICACLI$(1,5))UNUMMUNI$,UNOMMUN$
+10180 LET UNOMMUN$=CVS(UNOMMUN$,3)
+10190 CLOSE (LOC)
+10200 DIM LI$[1:5]
+10210 LET NN$=STR(NUM(NIT$):"###,###,###,###")
+10220 LET P=POS(","=NN$)
+10230 IF P>0 THEN LET NN$(P,1)="."; GOTO 10220
+10240 LET UNN$=STR(NUM(IDEUS$):"###,###,###,###")
+10250 LET P=POS(","=UNN$)
+10260 IF P>0 THEN LET UNN$(P,1)="."; GOTO 10250
+10270 LET LI$[1]=RAZON$,LI$[2]="Nit:"+NN$+"-"+DV_NIT$
+10280 LET LI$[3]=PAIS$(3),UB$=UBICAEMP$(7),UB$=CVS(UB$,3),LI$[3]=LI$[3]+", "+UB$+",  "+$2F$+"Direccion: "+DIRCC$+"  "+$2F$+"Dpto: "+NOMDEP$
+10290 LET LI$[4]="Telf: "+TELF$+" /Email: "+CORREO$+"  /Cod.Postal: "+CODPOS$(1,5)
+10300 LET LI$[5]="Act.Ecomomica: "+ACTVECO$+"   "+$2F$+"Regimen Tributario: "+REGIM$
+10310 LET LOGOSIENS$="c:\SIENS\VPRO5\logoemp.bmp"
+10312 LET RESD$="",TDOC$="Cotizacion Mercancias"
+10340 WRITE (CANAL)"report_title=Formato Factura (format RPv)"+$0D$
+10350 WRITE (CANAL)"PAGELENGTH=15500"+$0D$
+10360 WRITE (CANAL)"PAGEWIDTH=11700"+$0D$
+10370 WRITE (CANAL)"LM=0"+$0D$
+10380 WRITE (CANAL)"TM=0"+$0D$
+10390 WRITE (CANAL)"$a=350"+$0D$
+10400 WRITE (CANAL)"$b=900"+$0D$
+10410 WRITE (CANAL)"$d=2400"+$0D$
+10420 WRITE (CANAL)"$e=5669"+$0D$
+10430 WRITE (CANAL)"$c1=4500"+$0D$
+10440 WRITE (CANAL)"$d1=5650"+$0D$
+10450 WRITE (CANAL)"$f1=6300"+$0D$
+10460 WRITE (CANAL)"$g1=7500"+$0D$
+10470 WRITE (CANAL)"$h1=8900"+$0D$
+10480 WRITE (CANAL)"$i1=9353"+$0D$
+10490 WRITE (CANAL)"$j1=11000"+$0D$
+10500 WRITE (CANAL)"[Header]"+$0D$
+10510 REM "WRITE (CANAL)"{c=7;w=1;box=283,284,11055,1618}"+$0D$; REM "box top_tit"
+10520 WRITE (CANAL)"{c=7;w=1;boxf=283,1905,11055,2500}"+$0D$; REM "box inf_fac"
+10530 WRITE (CANAL)"{c=9;w=1;box=283,4410,11055,8800}"+$0D$; REM "box _detall
+10540 WRITE (CANAL)"{c=10;w=2;boxf=300,2900,11050,200}"+$0D$; REM "box Verde_adqui
+10550 WRITE (CANAL)"{c=10;w=3;box=8100,11500,2980,1280}"+$0D$; REM "bos Verde_tot
+10560 WRITE (CANAL)"{c=10;w=1;xyline=900,4410,900,11500}"+$0D$; REM col1
+10570 WRITE (CANAL)"{w=2;xyline=4500,4410,4500,11500}"+$0D$; REM "col2
+10575 IF REMISION$="S" THEN WRITE (CANAL)"{spacing=200;\n;$e;a=c;b=n;c=9;f=Arial;s=8}"+""+$0D$; GOTO 10590
+10580 WRITE (CANAL)"{xyline=5650,4410,5650,11500}"+$0D$; REM col3
+10590 WRITE (CANAL)"{w=2;xyline=6300,4410,6300,11500}"+$0D$; REM col4
+10600 WRITE (CANAL)"{w=1;xyline=7524,4410,7524,11500}"+$0D$; REM col5
+10610 WRITE (CANAL)"{xyline=8950,4410,8950,11500}"+$0D$; REM col6
+10620 WRITE (CANAL)"{w=2;xyline=9353,4410,9353,11500}"+$0D$; REM col7
+10630 WRITE (CANAL)"{xyline=11050,4410,11050,11500}"+$0D$; REM col8
+10640 WRITE (CANAL)"{w=1;c=9;xyline=283,4720,11350,4720}"+$0D$; REM "colH:v deta_arri"
+10650 WRITE (CANAL)"{w=1;c=9;xyline=283,11500,11350,11500}"+$0D$; REM "colH antde son:"
+10660 WRITE (CANAL)"{pic="+LOGOSIENS$+",350,400,1920,1234}"+$0D$
+10680 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+10690 WRITE (CANAL)"{spacing=367;\n;$e;a=c;b=n;c=9;f=Arial;s=20}"+LI$[1]+$0D$
+10700 WRITE (CANAL)"{spacing=450;\n;$e;a=c;b=n;c=9;f=Arial;s=9}"+LI$[2]+$0D$
+10710 WRITE (CANAL)"{spacing=240;\n;$e;a=c;b=n;c=9;f=Arial;s=8}"+LI$[3]+$0D$
+10720 WRITE (CANAL)"{spacing=230;\n;$e;a=c;b=n;c=9;f=Arial;s=8}"+LI$[4]+$0D$
+10730 WRITE (CANAL)"{spacing=200;\n;$e;a=c;b=n;c=9;f=Arial;s=8}"+LI$[5]+$0D$
+10740 WRITE (CANAL)"{spacing=200;\n;$e;a=c;b=n;c=9;f=Arial;s=8}"+RESD$+$0D$
+10750 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+10760 WRITE (CANAL)"{spacing=2000;\n;$a;a=l;b=y;c=0;f=Arial;s=10}"+TDOC$+":"+"{$c1;a=l;b=y;i=y;c=15;f=Arial;s=12}"+FAC$+"{$h1;a=l;b=n;i=n;c=0;f=Arial;s=8}CPD.INT.: "+PED$+$0D$
+10770 WRITE (CANAL)"{spacing=300;\n;$a;a=l;b=y;c=0;f=Arial;s=10}FECHA :{$d;b=n;c=0;f=Arial;s=9}"+FFA$+"{$c1;a=l;b=n;i=n;c=0;f=Arial;s=9}FECHA VENCIMIENTO: "+FVC$+"{9000;$h1;a=l;b=n;c=0;f=Arial;s=9}DIAS DE VCTO: "+DPAG$+$0D$
+10780 WRITE (CANAL)"{spacing=200;\n;$h1;a=l;b=n;c=0;f=Arial;s=8}FORMA DE PAGO :"+$0D$
+10790 WRITE (CANAL)"{spacing=200;\n;$a;a=l;b=y;c=0;f=Arial;s=8}VENDEDOR :"+"{$d;a=l;b=n;c=0;f=Arial;s=8}"+VEND$+"{$f1;a=l;b=n;c=0;f=Arial;s=8}Terminal : "+TERM$+"  HORA :"+HORA$+" "+$0D$
+10800 WRITE (CANAL)"{spacing=200;\n;$e;a=c;b=y;i=y;c=0;f=Arial;s=8}"+"I n f o r m a c i ó n    D e l   A d q u i r i e n t e"+$0D$
+10810 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+10820 WRITE (CANAL)"{spacing=3150;\n;$a;a=l;b=y;i=y;c=0;f=Arial;s=9}Nombre y/o Razon Soc:"+"{$d;a=l;b=n;i=y;c=0;f=Arial;s=8}"+NOMCLI$+"{$g1;a=l;b=y;i=y;c=0;f=Arial;s=9}Nit o Cedula:"+"{$h1;a=l;b=n;i=y;c=0;f=Arial;s=8}"+UNN$+$0D$
+10830 WRITE (CANAL)"{spacing=250;\n; $a;a=l;b=y;i=y;c=0;f=Arial;s=9}Departamento:"+"{$d;a=l;b=n;i=y;c=0;f=Arial;s=8}"+UNOMDEP$+"{$g1;a=l;b=y;i=y;c=0;f=Arial;s=9}Ciudad/Mcipo:"+"{$h1;a=l;b=n;i=y;c=0;f=Arial;s=8}"+UNOMMUN$+$0D$
+10840 WRITE (CANAL)"{spacing=250;\n; $a;a=l;b=y;i=y;c=0;f=Arial;s=9}Direccion:"+"{$d;a=l;b=n;i=y;c=0;f=Arial;s=8}"+DIRCL$+"{$g1;a=l;b=y;i=y;c=0;f=Arial;s=9}Telefono:"+"{$h1;a=l;b=n;i=y;c=0;f=Arial;s=8}"+TELCLI$+$0D$
+10850 WRITE (CANAL)"{spacing=250;\n; $a;a=l;b=y;i=y;c=0;f=Arial;s=9}Correo Electronico:"+"{$d;a=l;b=n;i=y;c=0;f=Arial;s=8}"+EMAIL$+" {$g1;a=l;b=y;i=y;c=0;f=Arial;s=9}Codigo Postal:"+"{$h1;a=l;b=n;i=y;c=0;f=Arial;s=8}"+UBICACLI$(1,5)+$0D$
+10860 WRITE (CANAL)"{spacing=250;\n; $a;a=l;b=y;i=y;c=0;f=Arial;s=9}Numero De Cuenta:"+"{$d;a=l;b=n;i=y;c=0;f=Arial;s=8}"+CODCAR$+$0D$
+10870 WRITE (CANAL)"{spacing=300;\n;380;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}P.L.U.{1700;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}D E S C R I P C I O N{4800;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}Embalaje{5800;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}UVT{6550;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}Cantidad{7850;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}Val Unit{9060;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}Iva{9600;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}Sub Total{11100;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}TP"+$0D$
+10880 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+10890 WRITE (CANAL)"{spacing=11600;\n;$a;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}SON :"+$0D$
+10900 WRITE (CANAL)"{spacing=1400;\n;$a;a=l;b=y;i=n;c=0;f=Arial;s=9}*"+$0D$
+10910 WRITE (CANAL)"{spacing=600;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}Observaciones:"+"{1600;b=n;i=n}"+OBSER$+$0D$
+10920 WRITE (CANAL)"{w=1;c=9;xyline=8500,14000,11350,14000}"+$0D$; REM "colH antde reicbo:"
+10930 WRITE (CANAL)"{spacing=700;\n;9000;a=l;b=n;i=n;c=0;f=Arial;s=9}Recibi Conforme"+$0D$
+10935 IF REMISION$="S" THEN WRITE (CANAL)"{spacing=100;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}Impreso Hoy  :{DATE}{2100;a=c;b=n;c=0;f=Arial;s=7}Hora :{TIME}{2100;a=c;b=n;c=0;f=Arial;s=7}Hora :{TIME}{5500;a=c;b=y;c=0;f=Arial;s=7}     Elab. Por softwaresiens@gmail.com"+$0D$; GOTO 10950
+10940 WRITE (CANAL)"{spacing=800;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}Impreso Hoy  :{DATE}{2100;a=c;b=n;c=0;f=Arial;s=7}Hora :{TIME}{5500;a=c;b=y;c=0;f=Arial;s=7}Elab. Por softwaresiens@gmail.com FACTURACION DIRECTA DIAN"+$0D$
+10950 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+10960 WRITE (CANAL)"[data]"+$0D$
+10970 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+10980 WRITE (CANAL)"{spacing=4600;\n}"+$0D$
+10990 EXIT 
+11000 CREA_TOT: 
+11010 DIM TIPOIVA[1:6,1:3]
+11020 ENTER CANAL,PW1,T0,TOTVGR,TOTVEX,IPOCON,T1,TIPOIVA[ALL],LIN1$,LIN2$,REMISION$
+11030 LET WP1=P1/38
+11040 IF WP1<1 THEN LET WP1=1
+11050 IF FPT(WP1)>0 THEN LET WP1=INT(WP1)+1
+11060 LET WT$=STR(INT(T0):"###,###,###.00")
+11070 CALL "_MONTO",T0,LIN1$,LIN2$,64,108
+11080 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+11090 WRITE (CANAL)"{spacing=2650;\n;10300;a=l;b=n;i=n;c=0;f=Times New Roman;s=9}Pagina :{PAG}"+$2F$+STR(WP1)+$0D$
+11100 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+11110 WRITE (CANAL)"{spacing=11600;\n;$b;a=l;b=y;i=n;c=0;f=Times New Roman;s=9}"+LIN1$+$0D$
+11120 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+LIN2$+$0D$
+11140 PRECISION 2
+11145 IF REMISION$="S" THEN GOTO 11330
+11147 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+"TARF      BASE        IVA"+$0D$
+11150 IF TIPOIVA[1,1]=0 THEN GOTO 11180
+11160 LET L$=STR(TIPOIVA[1,1]:"#0.0")+" "+STR(TIPOIVA[1,2]:"###,###,###.##")+" "+STR(TIPOIVA[1,3]:"######,###.##")
+11170 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+11180 IF TIPOIVA[2,1]=0 THEN GOTO 11210
+11190 LET L$=STR(TIPOIVA[2,1]:"#0.0")+" "+STR(TIPOIVA[2,2]:"###,###,###.##")+" "+STR(TIPOIVA[2,3]:"######,###.##")
+11200 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+11210 IF TIPOIVA[3,1]=0 THEN GOTO 11240
+11220 LET L$=STR(TIPOIVA[3,1]:"#0.0")+" "+STR(TIPOIVA[3,2]:"###,###,###.##")+" "+STR(TIPOIVA[3,3]:"######,###.##")
+11230 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+11240 IF TIPOIVA[4,1]=0 THEN GOTO 11270
+11250 LET L$=STR(TIPOIVA[4,1]:"#0.0")+" "+STR(TIPOIVA[4,2]:"###,###,###.##")+" "+STR(TIPOIVA[4,3]:"######,###.##")
+11260 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+11270 IF TIPOIVA[5,1]=0 THEN GOTO 11300
+11280 LET L$=STR(TIPOIVA[5,1]:"#0.0")+" "+STR(TIPOIVA[5,2]:"###,###,###.##")+" "+STR(TIPOIVA[5,3]:"######,###.##")
+11290 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+11300 IF TIPOIVA[6,1]=0 THEN GOTO 11330
+11310 LET L$=STR(TIPOIVA[6,1]:"#0.0")+" "+STR(TIPOIVA[6,2]:"###,###,###.##")+" "+STR(TIPOIVA[6,3]:"######,###.##")
+11320 WRITE (CANAL)"{spacing=200;\n;$b;a=l;b=n;i=n;c=0;f=Arial;s=7}"+L$+$0D$
+11330 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+11335 IF REMISION$="S" THEN WRITE (CANAL)"{spacing=12300;\n}"+$0D$; GOTO 11390
+11340 WRITE (CANAL)"{spacing=11700;\n}"+$0D$
+11350 WRITE (CANAL)"{8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Tot Vta Grav  ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(TOTVGR:"###,###,##0.00")+$0D$
+11360 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Tot Vta Exe ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(TOTVEX:"###,###,##0.00")+$0D$
+11370 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Iva Inc(*)   ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(T1:"###,###,###.00")+$0D$
+11380 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=n;i=n;c=0;f=Arial;s=7}Ipo Consumo  ........{$j1;a=r;b=n;c=0;f=Arial;s=9}"+STR(IPOCON:"###,###,##0.00")+$0D$
+11390 WRITE (CANAL)"{spacing=200;\n;8200;a=l;b=y;i=n;c=0;f=Arial;s=10}T O T A L    ........{$j1;a=r;b=y;c=0;f=Arial;s=11}"+WT$+$0D$
+11420 EXIT 
+11430 CREA_CUFE: 
+11440 ENTER CANAL,FAC$,SCUFE$,CAPQR$,FCC$
+11450 WRITE (CANAL)"{TOPOFPAGE}"+$0D$
+11452 LET QR$=CAPQR$+FAC$+".bmp"
+11454 WRITE (CANAL)"{pic="+QR$+",9400,350,1920,1234}"+$0D$
+11460 WRITE (CANAL)"{spacing=13300;\n;200;a=l;b=n;i=n;c=0;f=Arial;s=7}CUFE: "+SCUFE$+$0D$
+11464 WRITE (CANAL)"{spacing=400;\n;$e;a=c;b=y;i=y;c=0;f=Arial;s=7}Fecha Validacion DIAN: "+FCC$+$0D$
+11470 CLOSE (CANAL)
+11480 EXIT 
